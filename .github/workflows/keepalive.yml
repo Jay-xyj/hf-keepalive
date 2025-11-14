@@ -1,0 +1,15 @@
+name: Keep HuggingFace Space Alive
+
+on:
+  schedule:
+    # 每 12 小时运行一次（UTC 时间）
+    - cron: "0 */12 * * *"
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send keep-alive request to SBDE_demo
+        run: |
+          curl -L "https://huggingface.co/spaces/xiaoyangjie/SBDE_demo" --silent --output /dev/null
